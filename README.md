@@ -26,7 +26,7 @@
 - 💻 Learning Frontend Development.
 - 🌱 Currently learning JavaScript.
 - 🚀 Interested in Web Development and Technology.
-- <img src="./anime-boy.gif" width="50%" alt="Anime Boy">
+- <img src="./anime-boy.gif" width="30%" alt="Anime Boy">
 
 ## 🛠️ TECH STACK
 
