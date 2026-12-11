@@ -21,11 +21,13 @@
 ---
 
 ## 👨‍💻 ABOUT ME
-
-- 🎓 1st-year Digital Development student at CMC Rabat.
+<div width="50">
+  - 🎓 1st-year Digital Development student at CMC Rabat.
 - 💻 Learning Frontend Development.
 - 🌱 Currently learning JavaScript.
 - 🚀 Interested in Web Development and Technology.
+</div>
+
 - <img src="./anime-boy.gif" width="30%" alt="Anime Boy">
 
 ## 🛠️ TECH STACK
