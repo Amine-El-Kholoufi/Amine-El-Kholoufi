@@ -21,7 +21,8 @@
 ---
 
 ## 👨‍💻 ABOUT ME
-<div width="50">
+<div style="display-flex">
+  <div width="50">
   - 🎓 1st-year Digital Development student at CMC Rabat. <br>
 - 💻 Learning Frontend Development. <br>
 - 🌱 Currently learning JavaScript. <br>
@@ -30,6 +31,8 @@
 <div>
   - <img src="./anime-boy.gif" width="30%" alt="Anime Boy">
 </div>
+</div>
+
 ## 🛠️ TECH STACK
 
 <div align="center">
