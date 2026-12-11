@@ -1,10 +1,6 @@
 
 <div align="center">
 
-<img src="./anime-boy.gif" width="50%" alt="Anime Boy">
-
-<br>
-
 <img src="https://github.com/Amine-El-Kholoufi.png" width="120" alt="Amine">
 
 # AMINE EL KHOLOUFI
@@ -22,9 +18,9 @@
 
 ## 👨‍💻 ABOUT ME
 <span width="60%">
-- 🎓 1st-year Digital Development student at CMC Rabat. <br>
-- 💻 Learning Frontend Development. <br>
-- 🌱 Currently learning JavaScript. <br>
+- 🎓 1st-year Digital Development student at CMC Rabat. 
+- 💻 Learning Frontend Development. 
+- 🌱 Currently learning JavaScript. 
 - 🚀 Interested in Web Development and Technology.
 </span>
   <img src="./anime-boy.gif" width="30%" alt="Anime Boy">
