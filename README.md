@@ -1,7 +1,7 @@
 
 <div align="center">
 
-<img src="./anime-boy.gif" width="100%" alt="Anime Boy">
+<img src="./anime-boy.gif" width="50%" alt="Anime Boy">
 
 <br>
 
