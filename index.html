@@ -1,0 +1,422 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Amine El Kholoufi · Portfolio</title>
+<meta name="description" content="Portfolio of Amine El Kholoufi — Digital Development Student & Frontend Developer.">
+<link rel="preload" href="assets/Anton.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+  /* Poster: an original GitSkins portfolio. A giant word sits behind a cut-out
+     portrait; the work below plays out in staggered tall cards. */
+  @font-face { font-family: 'Anton'; src: url('assets/Anton.woff2') format('woff2'); font-weight: 400; font-display: swap; }
+  @font-face { font-family: 'Inter'; src: url('assets/Inter-var.woff2') format('woff2'); font-weight: 400 800; font-display: swap; }
+  :root {
+    --accent: #e11d2a;
+    --accent-soft: color-mix(in srgb, var(--accent) 16%, transparent);
+    --paper: #efece6;
+    --ink: #151515;
+    --ink-2: #4b4b4b;
+    --display: 'Anton', 'Bebas Neue', Impact, sans-serif;
+    --body: 'Inter', system-ui, -apple-system, sans-serif;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { margin: 0; background: var(--paper); color: var(--ink); font-family: var(--body); -webkit-font-smoothing: antialiased; overflow-x: hidden; }
+  body::before { content: ''; position: fixed; inset: 0; z-index: 0; pointer-events: none; opacity: .35; mix-blend-mode: multiply;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 .08 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"); }
+  a { color: inherit; }
+  main { position: relative; z-index: 1; }
+  /* Nothing personal shows until the profile is in, so the placeholder name never flashes. */
+  body:not(.ready) main, body:not(.ready) footer { visibility: hidden; }
+
+  /* ---------- the giant word */
+  .word { margin: 0; font-family: var(--display); font-weight: 400; text-transform: uppercase; line-height: .82; padding-top: .14em; margin-top: -.14em; letter-spacing: -.01em; white-space: nowrap; user-select: none;
+    color: transparent; -webkit-text-stroke: 2px var(--accent);
+    background: linear-gradient(180deg, var(--accent) 0%, color-mix(in srgb, var(--accent) 55%, transparent) 45%, color-mix(in srgb, var(--accent) 6%, transparent) 100%);
+    -webkit-background-clip: text; background-clip: text; }
+
+  /* ---------- hero */
+  .hero { position: relative; min-height: 100svh; overflow: hidden; display: grid; }
+  .hero .word { position: absolute; left: 50%; top: 5svh; transform: translateX(-50%); font-size: var(--fit, 20vw); }
+  .portrait { position: absolute; left: 50%; bottom: 0; z-index: 2; transform: translateX(-42%); width: min(62vw, 900px); height: 82svh; display: flex; align-items: flex-end; justify-content: center; pointer-events: none; }
+  .portrait img { display: block; max-width: 100%; max-height: 100%; object-fit: contain; object-position: bottom; filter: drop-shadow(0 30px 40px rgba(0,0,0,.18)); }
+  /* With a depth map the cut-out turns in 3D (assets/depth-portrait.js); the flat image keeps the layout. */
+  .portrait.turning img, .portrait.living img { visibility: hidden; }
+  .portrait .portrait-3d, .portrait .portrait-live { filter: drop-shadow(0 30px 40px rgba(0,0,0,.18)); }
+  /* No cut-out yet: the avatar becomes a framed print leaning into the word. */
+  .portrait.framed { height: auto; bottom: 16svh; width: min(24vw, 360px); transform: translateX(-56%) rotate(-3deg); }
+  .portrait.framed img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; border: 10px solid #fff; border-radius: 6px; box-shadow: 0 30px 60px -20px rgba(0,0,0,.45); filter: none; }
+
+  .intro { position: absolute; left: clamp(20px, 5vw, 80px); bottom: clamp(28px, 7svh, 80px); z-index: 3; }
+  .intro p { margin: 0 0 4px; font-weight: 600; font-size: clamp(16px, 1.6vw, 24px); }
+  .intro h1 { margin: 0; font-family: var(--display); font-weight: 400; font-size: clamp(64px, 10vw, 170px); line-height: .86; color: var(--accent); text-transform: uppercase; }
+  .role { position: absolute; right: clamp(20px, 5vw, 80px); bottom: clamp(28px, 9svh, 110px); z-index: 3; max-width: min(34ch, 30vw); }
+  .role h2 { margin: 0 0 12px; font-weight: 800; font-size: clamp(20px, 2.2vw, 34px); letter-spacing: -.01em; color: var(--accent); text-transform: uppercase; }
+  .role ul { margin: 0; padding: 0; list-style: none; display: grid; gap: 6px; }
+  .role li { display: flex; gap: 10px; align-items: baseline; font-size: clamp(14px, 1.15vw, 18px); color: var(--ink-2); min-height: 1.4em; }
+  .role li::before { content: '✦'; color: var(--ink); font-size: .9em; }
+  .role li .caret { display: inline-block; width: 1px; height: 1em; margin-left: 2px; background: var(--ink); vertical-align: -2px; animation: blink 1s steps(2) infinite; }
+  @keyframes blink { 50% { opacity: 0; } }
+
+  /* ---------- stats band */
+  .band { position: relative; z-index: 2; overflow: hidden; background: var(--accent); color: #fff; padding: 18px 0; }
+  .band .track { display: flex; gap: 48px; width: max-content; animation: marquee 40s linear infinite; font-family: var(--display); font-size: clamp(28px, 3.4vw, 52px); text-transform: uppercase; white-space: nowrap; }
+  .band span b { font-weight: 400; opacity: .7; margin-right: 12px; }
+  @keyframes marquee { to { transform: translateX(-50%); } }
+
+  /* ---------- work */
+  .work { position: relative; padding: clamp(80px, 12vw, 160px) 0 clamp(80px, 10vw, 140px); overflow: hidden; }
+  .work .ghost { position: absolute; left: 50%; top: 40px; transform: translateX(-50%); font-size: var(--fit, 20vw); opacity: .1; pointer-events: none; }
+  .head { position: relative; padding: 0 clamp(20px, 5vw, 80px); display: flex; align-items: flex-end; justify-content: space-between; gap: 24px; margin-bottom: 48px; }
+  .head h3 { margin: 0; font-family: var(--display); font-weight: 400; font-size: clamp(48px, 7vw, 110px); line-height: .9; text-transform: uppercase; }
+  .head h3 em { color: var(--accent); font-style: normal; }
+  .head p { margin: 0; max-width: 38ch; color: var(--ink-2); line-height: 1.55; }
+  .cards { position: relative; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(14px, 1.6vw, 24px); padding: 0 clamp(20px, 5vw, 80px); }
+  .card { position: relative; display: flex; flex-direction: column; justify-content: space-between; aspect-ratio: 9 / 14; padding: 22px; border-radius: 18px; overflow: hidden; text-decoration: none; color: #fff; background: var(--ink); box-shadow: 0 30px 50px -30px rgba(0,0,0,.6);
+    opacity: 0; transform: translateY(60px) rotate(var(--tilt, 0deg)); transition: opacity .7s ease, transform .9s cubic-bezier(.2,.8,.2,1); }
+  .card:nth-child(4n+2), .card:nth-child(4n+4) { margin-top: 64px; }
+  .card.in { opacity: 1; transform: translateY(0) rotate(var(--tilt, 0deg)); }
+  .card:hover { transform: translateY(-8px) rotate(0deg) !important; }
+  .card .art { position: absolute; inset: 0; z-index: 0; background: radial-gradient(120% 70% at 20% 0%, var(--lang, var(--accent)) 0%, transparent 60%), linear-gradient(160deg, #1b1b1b, #0e0e0e); }
+  .card .art::after { content: attr(data-mark); position: absolute; right: -6%; bottom: -8%; font-family: var(--display); font-size: 220px; line-height: 1; color: rgba(255,255,255,.06); text-transform: uppercase; }
+  .card > * { position: relative; z-index: 1; }
+  .card .n { font-family: var(--display); font-size: 22px; opacity: .6; }
+  .card h4 { margin: 0 0 10px; font-family: var(--display); font-weight: 400; font-size: clamp(28px, 2.4vw, 40px); line-height: .95; text-transform: uppercase; overflow-wrap: anywhere; }
+  .card p { margin: 0 0 16px; font-size: 14px; line-height: 1.5; color: rgba(255,255,255,.75); display: -webkit-box; -webkit-line-clamp: 4; -webkit-box-orient: vertical; overflow: hidden; }
+  .card .meta { display: flex; gap: 14px; font-size: 13px; font-weight: 600; color: rgba(255,255,255,.85); }
+  .card .meta i { display: inline-block; width: 9px; height: 9px; margin-right: 6px; border-radius: 50%; background: var(--lang, var(--accent)); }
+
+  /* ---------- about */
+  .about { padding: 0 clamp(20px, 5vw, 80px) clamp(80px, 10vw, 140px); display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); gap: clamp(28px, 5vw, 80px); align-items: start; }
+  .about h3 { margin: 0; font-family: var(--display); font-weight: 400; font-size: clamp(48px, 6vw, 96px); line-height: .9; text-transform: uppercase; }
+  .about h3 em { color: var(--accent); font-style: normal; }
+  .about p.bio { margin: 0 0 24px; font-size: clamp(18px, 1.7vw, 26px); line-height: 1.5; }
+  .chips { display: flex; flex-wrap: wrap; gap: 8px; }
+  .chips span { padding: 8px 14px; border: 1.5px solid var(--ink); border-radius: 999px; font-weight: 600; font-size: 14px; }
+  .facts { margin-top: 20px; display: flex; flex-wrap: wrap; gap: 18px; color: var(--ink-2); font-size: 15px; }
+
+  /* ---------- CTA */
+  .cta { position: relative; min-height: 92svh; overflow: hidden; display: grid; }
+  .cta .word { position: absolute; left: 50%; top: 6svh; transform: translateX(-50%); font-size: var(--fit, 20vw); }
+  .cta .portrait { height: 74svh; transform: translateX(-18%); }
+  .cta .portrait.framed { height: auto; bottom: 14svh; transform: translateX(-35%) rotate(3deg); }
+  .cta .line { position: absolute; left: clamp(20px, 5vw, 80px); bottom: clamp(36px, 10svh, 110px); z-index: 3; margin: 0; font-family: var(--display); font-weight: 400; font-size: clamp(48px, 7.5vw, 128px); line-height: .9; text-transform: uppercase; }
+  .cta .go { position: absolute; right: clamp(20px, 5vw, 80px); bottom: clamp(44px, 11svh, 120px); z-index: 3; display: inline-flex; align-items: center; gap: 10px; padding: 16px 26px; border-radius: 999px; background: var(--accent); color: #fff; font-weight: 800; font-size: 17px; text-decoration: none; box-shadow: 0 16px 30px -14px var(--accent); transition: transform .2s; }
+  .cta .go:hover { transform: translateY(-3px); }
+  footer { position: relative; z-index: 1; padding: 22px clamp(20px, 5vw, 80px); display: flex; justify-content: space-between; gap: 16px; font-size: 13px; color: var(--ink-2); border-top: 1px solid rgba(0,0,0,.08); }
+  footer a { text-decoration: none; font-weight: 600; }
+
+  /* ---------- reveal */
+  .rise { opacity: 0; transform: translateY(24px); transition: opacity .8s ease, transform .8s cubic-bezier(.2,.8,.2,1); }
+  .rise.in { opacity: 1; transform: none; }
+  .hero .word, .hero .portrait, .intro, .role { animation: enter 1.1s cubic-bezier(.2,.8,.2,1) both; }
+  .hero .portrait { animation-delay: .15s; }
+  .intro { animation-delay: .35s; } .role { animation-delay: .5s; }
+  @keyframes enter { from { opacity: 0; translate: 0 40px; } }
+
+  @media (max-width: 860px) {
+    .hero { min-height: auto; padding-bottom: 32px; }
+    .hero .word { position: relative; left: auto; top: auto; transform: none; display: block; text-align: center; margin-top: 28px; }
+    .portrait, .portrait.framed { position: relative; left: auto; bottom: auto; margin: -21vw auto 0; transform: none; width: 92vw; height: auto; }
+    .portrait img { width: 100%; max-height: 112vw; }
+    .portrait.framed { width: 62vw; height: auto; transform: rotate(-3deg); margin-top: -14vw; }
+    .intro, .role { position: relative; left: auto; right: auto; bottom: auto; padding: 0 20px; }
+    .intro { margin-top: 18px; } .role { margin-top: 20px; }
+    .cards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .card:nth-child(4n+2), .card:nth-child(4n+4) { margin-top: 0; }
+    .card:nth-child(2n) { margin-top: 40px; }
+    .head { flex-direction: column; align-items: flex-start; }
+    .about { grid-template-columns: 1fr; }
+    .cta { min-height: auto; padding-bottom: 40px; }
+    .cta .word { position: relative; left: auto; top: auto; transform: none; display: block; text-align: center; margin-top: 60px; }
+    .cta .portrait { height: 80vw; margin-top: -14vw; }
+    .cta .line, .cta .go { position: relative; left: auto; right: auto; bottom: auto; }
+    .cta .line { padding: 0 20px; margin-top: 16px; }
+    .cta .go { margin: 20px 20px 0; }
+  }
+  @media (max-width: 480px) {
+    .card { padding: 16px; } .card h4 { font-size: 24px; } .card p { -webkit-line-clamp: 3; font-size: 13px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation: none !important; transition: none !important; }
+    .card, .rise { opacity: 1; transform: rotate(var(--tilt, 0deg)); }
+    html { scroll-behavior: auto; }
+  }
+</style>
+</head>
+<body>
+<main>
+  <section class="hero" aria-label="Introduction">
+    <p class="word" aria-hidden="true" data-word>Portfolio</p>
+    <div class="portrait" data-portrait><img alt="" data-photo></div>
+    <div class="intro">
+      <p>Hello, I'm</p>
+      <h1 data-first>Amine</h1>
+    </div>
+    <div class="role">
+      <h2 data-role>Digital Developer</h2>
+      <ul data-skills aria-label="What I work with"></ul>
+    </div>
+  </section>
+
+  <div class="band" aria-hidden="true"><div class="track" data-band></div></div>
+
+  <section class="work" id="work" aria-labelledby="work-title">
+    <p class="word ghost" aria-hidden="true" data-word>Portfolio</p>
+    <div class="head rise">
+      <h3 id="work-title">Selected <em>work</em></h3>
+      <p data-work-lede>Projects pulled straight from GitHub, built in public.</p>
+    </div>
+    <div class="cards" data-cards></div>
+  </section>
+
+  <section class="about" id="about" aria-labelledby="about-title">
+    <h3 id="about-title" class="rise">About <em>me</em></h3>
+    <div class="rise">
+      <p class="bio" data-bio></p>
+      <div class="chips" data-chips></div>
+      <div class="facts" data-facts></div>
+    </div>
+  </section>
+
+  <section class="cta" id="contact" aria-labelledby="cta-title">
+    <p class="word" aria-hidden="true">Ready to</p>
+    <div class="portrait" data-portrait><img alt="" data-photo></div>
+    <h3 class="line" id="cta-title" data-cta>Build something?</h3>
+    <a class="go" data-contact href="#">Get in touch <span aria-hidden="true">→</span></a>
+  </section>
+</main>
+<footer>
+  <span data-copy></span>
+  <a href="https://www.gitskins.com/portfolio?ref=poster" target="_blank" rel="noopener" data-credit>Made with GitSkins</a>
+</footer>
+
+<script>
+(() => {
+  const params = new URLSearchParams(location.search);
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const $ = (s) => document.querySelector(s);
+  const $$ = (s) => [...document.querySelectorAll(s)];
+  const compact = (n) => new Intl.NumberFormat('en', { notation: 'compact', maximumFractionDigits: 1 }).format(n || 0);
+  const esc = (v) => String(v ?? '').replace(/[&<>'"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', "'": '&#39;', '"': '&quot;' })[c]);
+  const ASSET = 'assets/';
+
+  // Personalized profile details for Amine El Kholoufi
+  const sample = {
+    name: 'Amine El Kholoufi',
+    username: 'Amine-El-Kholoufi',
+    bio: '1st-year Digital Development student at CMC Rabat focused on HTML5, CSS3, Bootstrap, and JavaScript. I build clean, responsive web interfaces and practice hands-on coding and algorithms every day.',
+    location: 'Rabat / Tamesna, Morocco',
+    company: 'CMC Rabat · OFPPT',
+    websiteUrl: 'https://github.com/Amine-El-Kholoufi',
+    followers: 10,
+    totalStars: 12,
+    totalRepos: 6,
+    avatarUrl: 'https://github.com/Amine-El-Kholoufi.png',
+    languages: [
+      { name: 'HTML', color: '#e34c26' },
+      { name: 'CSS', color: '#663399' },
+      { name: 'JavaScript', color: '#f1e05a' }
+    ],
+    featuredRepos: [
+      {
+        name: 'chkoun-howa-ljassous',
+        description: 'Interactive browser-based multiplayer party game built with HTML5, CSS3, and JavaScript featuring randomized spy selection, custom timers, and Web Audio sound effects.',
+        language: 'JavaScript',
+        stars: 5,
+        forks: 1,
+        url: 'https://github.com/Amine-El-Kholoufi'
+      },
+      {
+        name: 'css-flexbox-animations-guide',
+        description: 'Interactive visual guide and live code demos covering modern CSS Flexbox layouts and keyframe animations.',
+        language: 'CSS',
+        stars: 4,
+        forks: 0,
+        url: 'https://github.com/Amine-El-Kholoufi'
+      },
+      {
+        name: 'responsive-bootstrap-ui',
+        description: 'Clean, mobile-first landing pages and UI components built with HTML5, CSS3, and Bootstrap 5.',
+        language: 'HTML',
+        stars: 3,
+        forks: 0,
+        url: 'https://github.com/Amine-El-Kholoufi'
+      },
+      {
+        name: 'algorithmics-js-practice',
+        description: 'Collection of structured problem-solving exercises, data logic, and algorithm implementations in JavaScript.',
+        language: 'JavaScript',
+        stars: 2,
+        forks: 0,
+        url: 'https://github.com/Amine-El-Kholoufi'
+      }
+    ],
+    gitskins: {
+      content: {
+        role: 'Digital Developer · Frontend',
+        skills: ['HTML5 & CSS3', 'Bootstrap', 'JavaScript', 'Algorithmics'],
+        cta: 'Build something?',
+        photoUrl: ASSET + 'your-photo.svg'
+      }
+    },
+  };
+
+  const LANG = { JavaScript: '#f1e05a', TypeScript: '#3178c6', Python: '#3572A5', Go: '#00ADD8', Rust: '#dea584', Ruby: '#701516', Java: '#b07219', 'C++': '#f34b7d', C: '#555555', 'C#': '#178600', PHP: '#4F5D95', Swift: '#F05138', Kotlin: '#A97BFF', Dart: '#00B4AB', HTML: '#e34c26', CSS: '#663399', Shell: '#89e051', Vue: '#41b883', Svelte: '#ff3e00' };
+
+  function render(p, handle) {
+    const credit = document.querySelector('[data-credit]');
+    if (credit && handle) {
+      credit.href = `https://www.gitskins.com/r/${encodeURIComponent(handle)}?to=${encodeURIComponent('/portfolio?ref=poster')}`;
+      credit.textContent = 'Made with GitSkins · referral link';
+    }
+    const content = (p.gitskins && p.gitskins.content) || {};
+    const accent = params.get('accent') || content.accent;
+    if (accent && /^#?[0-9a-f]{6}$/i.test(accent)) document.documentElement.style.setProperty('--accent', accent.startsWith('#') ? accent : '#' + accent);
+
+    const name = (p.name || handle || 'Developer').trim();
+    const first = name.split(/\s+/).filter((w) => !/^the$/i.test(w))[0] || name;
+    document.title = `${name} · Portfolio`;
+    $('[data-first]').textContent = first;
+    const word = (content.posterWord || 'Portfolio').slice(0, 12);
+    $$('[data-word]').forEach((n) => { n.textContent = word; });
+
+    const langs = (p.languages || []).map((l) => l.name).filter(Boolean);
+    const roleLang = langs.find((l) => !/^(Jupyter Notebook|HTML|CSS|SCSS|Shell|Dockerfile|Makefile|Markdown|TeX|Batchfile|PowerShell|Procfile|HCL|Nix)$/i.test(l));
+    const role = content.role || (roleLang ? `${roleLang} developer` : 'Developer');
+    $('[data-role]').textContent = role;
+    const skills = (content.skills && content.skills.length ? content.skills : langs).slice(0, 4);
+
+    // Portrait: tries assets/your-photo.svg first; if missing, falls back smoothly to your GitHub avatar in a framed print.
+    const photo = content.photoUrl;
+    $$('[data-portrait]').forEach((box) => {
+      const img = box.querySelector('img');
+      if (photo) {
+        img.crossOrigin = 'anonymous';
+        img.onerror = () => {
+          img.onerror = null;
+          if (p.avatarUrl) {
+            img.src = p.avatarUrl;
+            box.classList.add('framed');
+          } else {
+            box.remove();
+          }
+        };
+        img.src = photo;
+        box.classList.remove('framed');
+      } else if (p.avatarUrl) {
+        img.src = p.avatarUrl + (p.avatarUrl.includes('?') ? '&' : '?') + 's=640';
+        box.classList.add('framed');
+      } else {
+        box.remove();
+      }
+    });
+
+    if (photo && !reduced) bringPortraitsToLife(content);
+
+    typeSkills(skills);
+    (document.fonts ? document.fonts.ready : Promise.resolve()).then(fitWords); fitWords();
+
+    const repos = (p.featuredRepos && p.featuredRepos.length ? p.featuredRepos : p.pinnedRepos || [])
+      .filter((r) => r && r.name && (!handle || r.name.toLowerCase() !== handle.toLowerCase())).slice(0, 8);
+    const cards = $('[data-cards]');
+    cards.innerHTML = repos.map((r, i) => {
+      const color = LANG[r.language] || 'var(--accent)';
+      const tilt = [-1.2, 1, -.6, 1.4][i % 4];
+      return `<a class="card" href="${esc(r.url)}" target="_blank" rel="noopener" style="--lang:${color};--tilt:${tilt}deg">
+        <span class="art" data-mark="${esc((r.name || '').slice(0, 2))}"></span>
+        <span class="n">${String(i + 1).padStart(2, '0')}</span>
+        <span><h4>${esc((r.name || '').replace(/[-_]/g, ' '))}</h4><p>${esc(r.description || 'No description yet.')}</p>
+        <span class="meta">${r.language ? `<span><i></i>${esc(r.language)}</span>` : ''}<span>★ ${compact(r.stars)}</span></span></span></a>`;
+    }).join('');
+    if (!repos.length) $('#work').remove();
+    $('[data-work-lede]').textContent = handle ? `Projects pulled straight from github.com/${handle}, built in public.` : 'Projects pulled straight from GitHub, built in public.';
+
+    const bandItems = [['Repos', p.totalRepos], ['Stars', p.totalStars], ['Followers', p.followers], ['Contributions', p.totalContributions]].filter(([, v]) => v);
+    const bandHtml = bandItems.map(([k, v]) => `<span><b>${k}</b>${compact(v)}</span><span aria-hidden="true">✦</span>`).join('') + langs.slice(0, 4).map((l) => `<span>${esc(l)}</span><span>✦</span>`).join('');
+    $('[data-band]').innerHTML = bandHtml + bandHtml;
+
+    $('[data-bio]').textContent = content.longBio || content.shortBio || p.bio || `I build things on GitHub. Here's a look at what I've been working on.`;
+    $('[data-chips]').innerHTML = (content.skills && content.skills.length ? content.skills : langs).slice(0, 10).map((s) => `<span>${esc(s)}</span>`).join('');
+    const facts = [p.location && `📍 ${p.location}`, p.company && !/^(other|none|n\/a)$/i.test(p.company.trim()) && `🏢 ${p.company}`, handle && `<a href="https://github.com/${encodeURIComponent(handle)}" target="_blank" rel="noopener">github.com/${esc(handle)}</a>`].filter(Boolean);
+    $('[data-facts]').innerHTML = facts.map((f) => `<span>${f.startsWith('<a') ? f : esc(f)}</span>`).join('');
+
+    $('[data-cta]').textContent = content.cta || 'Build something?';
+    const contact = p.email ? `mailto:${p.email}` : p.websiteUrl || (handle ? `https://github.com/${encodeURIComponent(handle)}` : '#');
+    const link = $('[data-contact]'); link.href = contact; if (!contact.startsWith('mailto')) { link.target = '_blank'; link.rel = 'noopener'; }
+    $('[data-copy]').textContent = `© ${new Date().getFullYear()} ${name}`;
+
+    document.body.classList.add('ready');
+    reveal();
+  }
+
+  const loadScript = (src) => new Promise((resolve, reject) => {
+    const script = document.createElement('script');
+    script.src = src; script.onload = resolve; script.onerror = reject;
+    document.head.appendChild(script);
+  });
+  const whenLoaded = (img) => (img.complete && img.naturalWidth ? Promise.resolve() : new Promise((r) => img.addEventListener('load', r, { once: true })));
+
+  async function bringPortraitsToLife(content) {
+    const boxes = $$('[data-portrait]');
+    let live = false;
+    if (content.photoVideoUrl && content.photoVideoStyle === 'turn' && content.photoVideoBox) {
+      try {
+        await loadScript('assets/living-portrait.js');
+        await whenLoaded(boxes[0].querySelector('img'));
+        live = Boolean(await window.GitSkinsLivingPortrait.mount(boxes[0], boxes[0].querySelector('img'), { src: content.photoVideoUrl, frame: content.photoVideoBox, delay: 1300 }));
+      } catch { live = false; }
+    }
+    if (!content.photoDepthUrl) return;
+    const rest = live ? boxes.slice(1) : boxes;
+    if (!rest.length) return;
+    try { await loadScript(ASSET + 'depth-portrait.js'); } catch { return; }
+    rest.forEach((box) => {
+      const img = box.querySelector('img');
+      whenLoaded(img).then(() => window.GitSkinsDepthPortrait.mount(box, img, content.photoDepthUrl));
+    });
+  }
+
+  function fitWords() {
+    $$('.word').forEach((el) => {
+      el.style.setProperty('--fit', '100px');
+      const w = el.scrollWidth || 1;
+      const max = innerWidth * 0.94, cap = el.closest('.hero') ? innerHeight * 0.5 : innerHeight * 0.42;
+      el.style.setProperty('--fit', Math.min(100 * max / w, innerWidth < 861 ? 1e9 : cap / 0.82) + 'px');
+    });
+  }
+  addEventListener('resize', fitWords);
+
+  function typeSkills(skills) {
+    const list = $('[data-skills]');
+    list.innerHTML = skills.map(() => '<li><span></span></li>').join('');
+    const items = [...list.querySelectorAll('li > span')];
+    if (reduced) { items.forEach((s, i) => { s.textContent = skills[i]; }); return; }
+    let i = 0;
+    const next = () => {
+      if (i >= items.length) return;
+      const text = skills[i]; const el = items[i]; let c = 0;
+      const caret = document.createElement('span'); caret.className = 'caret'; el.after(caret);
+      const tick = () => { el.textContent = text.slice(0, ++c); if (c < text.length) setTimeout(tick, 38); else { setTimeout(() => caret.remove(), 250); i++; setTimeout(next, 180); } };
+      tick();
+    };
+    setTimeout(next, 900);
+  }
+
+  function reveal() {
+    const els = $$('.card, .rise');
+    if (reduced || !('IntersectionObserver' in window)) { els.forEach((e) => e.classList.add('in')); return; }
+    const io = new IntersectionObserver((entries) => entries.forEach((e) => {
+      if (!e.isIntersecting) return;
+      const delay = e.target.classList.contains('card') ? ([...e.target.parentNode.children].indexOf(e.target) % 4) * 90 : 0;
+      setTimeout(() => e.target.classList.add('in'), delay); io.unobserve(e.target);
+    }), { threshold: .15 });
+    els.forEach((e) => io.observe(e));
+  }
+
+  render(sample, 'Amine-El-Kholoufi');
+})();
+</script>
+</body>
+</html>
