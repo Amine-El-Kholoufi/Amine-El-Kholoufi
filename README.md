@@ -21,7 +21,7 @@
 ---
 
 ## 👨‍💻 ABOUT ME
-<div style="display: flex; justify-content:space-between; width: 100;">
+<div style="display: flex; justify-content:space-between;">
   <div width: 49%>
 - 🎓 1st-year Digital Development student at CMC Rabat. <br>
 - 💻 Learning Frontend Development. <br>
