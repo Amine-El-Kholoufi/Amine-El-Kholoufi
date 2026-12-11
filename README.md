@@ -21,7 +21,7 @@
 ---
 
 ## 👨‍💻 ABOUT ME
-<span>
+<span width="60%">
 - 🎓 1st-year Digital Development student at CMC Rabat. <br>
 - 💻 Learning Frontend Development. <br>
 - 🌱 Currently learning JavaScript. <br>
