@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="1100" viewBox="0 0 900 1100">
+  <!-- A placeholder: replace with your own cut-out photo (a transparent PNG works best). -->
+  <defs><linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4a4e55"/><stop offset="1" stop-color="#202226"/></linearGradient></defs>
+  <path fill="url(#g)" d="M450 140c-112 0-196 92-196 214 0 86 40 160 100 196v62c-150 22-264 120-264 260v228h720V872c0-140-114-238-264-260v-62c60-36 100-110 100-196 0-122-84-214-196-214z"/>
+</svg>
