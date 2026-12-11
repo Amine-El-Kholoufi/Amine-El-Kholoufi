@@ -29,7 +29,7 @@
 - 🚀 Interested in Web Development and Technology.
 </div>
 <div width:49%>
-  - <img src="./anime-boy.gif" width="100%" alt="Anime Boy">
+  - <img src="./anime-boy.gif" width="30%" alt="Anime Boy">
 </div>
 </div>
 
