@@ -27,9 +27,9 @@
 - 🌱 Currently learning JavaScript. <br>
 - 🚀 Interested in Web Development and Technology.
 </div>
-
-- <img src="./anime-boy.gif" width="30%" alt="Anime Boy">
-
+<div>
+  - <img src="./anime-boy.gif" width="30%" alt="Anime Boy">
+</div>
 ## 🛠️ TECH STACK
 
 <div align="center">
