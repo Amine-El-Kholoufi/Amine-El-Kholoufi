@@ -1,8 +1,5 @@
 
 <div align="center">
-
-<img src="https://github.com/Amine-El-Kholoufi.png" width="120" alt="Amine">
-
 # AMINE EL KHOLOUFI
 
 ### ⚡ Digital Developer | Frontend Learner
